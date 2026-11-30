@@ -1,4 +1,5 @@
-﻿using Biblioteca.Modelos;
+﻿using Biblioteca.Excecoes;
+using Biblioteca.Modelos;
 
 Livro l1 = new Livro("Dom Casmurro", "Machado");
 l1.Ano = 1922;
@@ -50,9 +51,9 @@ List<IRelatavel> relatorio = new List<IRelatavel>();
 
 List<ItemAcervo> tres = new List<ItemAcervo>();
 
-tres.Add(new Livro("livro", "autor" ));
+tres.Add(new Livro("Iracema", "autor" ));
 tres.Add(new Revista("Isto É", 32 ));
-tres.Add(new Livro("livro2", "autor2" ));
+tres.Add(new Livro("Dom Casmurro", "autor2" ));
 
 
 ////tres.Sort(CompararPorMulta);
@@ -123,16 +124,90 @@ int Contar(List<ItemAcervo> itens, Func<ItemAcervo, bool> criterio)
 //Console.WriteLine(Contar(tres, multaAlta));
 //Console.WriteLine(Contar(tres, ehLivro));
 
-avisar("Contagem concluída.");
-avisar($"Ha {tres.Count} itens");
+//avisar("Contagem concluída.");
+//avisar($"Ha {tres.Count} itens");
 
-Livro senhora = new Livro("Senhora", "José de Alencar");
-senhora.Emprestar();
-Console.WriteLine("Livro emprestado");
+//Livro senhora = new Livro("Senhora", "José de Alencar");
+//senhora.Emprestar();
+//Console.WriteLine("Livro emprestado");
 
-senhora.Devolvido += item => Console.WriteLine($"Ana oba, {item.Titulo} foi devolvido");
-Console.WriteLine("Antes da devolução");
-Console.WriteLine("--------------");
-senhora.RegistrarDevolucao();
+//senhora.Devolvido += item => Console.WriteLine($"Ana oba, {item.Titulo} foi devolvido");
+//Console.WriteLine("Antes da devolução");
+//Console.WriteLine("--------------");
+//senhora.RegistrarDevolucao();
 
-Console.WriteLine("Depois da devolução");
+//Console.WriteLine("Depois da devolução");
+
+
+//string texto = "abc";
+
+//try
+//{
+//    int dias = int.Parse(texto);
+//    Console.WriteLine($"Dias de atraso {dias}");
+//}
+//catch (FormatException)
+//{
+//    Console.WriteLine("Caiu na exceção de formatação");
+//} catch(Exception ex)
+//{
+//    Console.WriteLine("Caiu na exceção generica");
+//}
+//finally
+//{
+//    Console.WriteLine("Leitura Concluída");
+//}
+
+//Livro dom = new("Dom casmurro", "Machado");
+
+//try
+//{
+//    dom.Emprestar();
+//    Console.WriteLine("Primeiro emprestimo");
+//    dom.Emprestar();
+//    Console.WriteLine("Segundo emprestimo");
+//} catch(ItemIndisponivelException ex)
+//{
+//    Console.WriteLine($"Não foi possível emprestar: {ex.Message}");
+//}
+//finally
+//{
+//    Console.WriteLine("Emprestimos concluídos");
+//}
+
+//Console.WriteLine(int.TryParse("12", out int n1));
+//Console.WriteLine(n1);
+
+bool TentarAcharPorTitulo(List<ItemAcervo>itens, string titulo, out ItemAcervo? itemAcervoEncontrado)
+{
+    itemAcervoEncontrado = null;
+
+    if (string.IsNullOrWhiteSpace(titulo))
+    {
+        return false;
+    }
+
+    foreach (ItemAcervo item in itens)
+    {
+        if(item.Titulo == titulo)
+        {
+            itemAcervoEncontrado = item;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+string[] buscas = {"Iracema", "Senhora", ""};
+foreach(string busca in buscas)
+{
+    if(TentarAcharPorTitulo(tres,busca, out ItemAcervo? achado))
+    {
+        Console.WriteLine($"Achei: {achado?.GerarResumo()}");
+    }
+    else
+    {
+        Console.WriteLine($"Não achei {busca}.");
+    }
+}
