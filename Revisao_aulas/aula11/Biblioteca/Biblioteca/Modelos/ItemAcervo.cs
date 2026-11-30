@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 
 namespace Biblioteca.Modelos
+namespace Biblioteca.Modelos
 {
     public abstract class ItemAcervo : IRelatavel
     {
@@ -18,7 +19,11 @@ namespace Biblioteca.Modelos
                 }
             }
         }
-        public string Titulo { get; } 
+        public string Titulo { get; }
+
+        public bool Disponivel { get; private set; }
+
+        public event Action<ItemAcervo>? Devolvido;
 
         public string Descrever()
         {
@@ -40,6 +45,17 @@ namespace Biblioteca.Modelos
         public string GerarResumo()
         {
             return $"{Titulo}: Prazo de {PrazoEmprestimoDias()} dias";
+        }
+
+        public void Emprestar()
+        {
+            this.Disponivel = false;
+        }
+
+        public void RegistrarDevolucao()
+        {
+            this.Disponivel = true;
+            Devolvido?.Invoke(this);
         }
     }
 }
