@@ -234,7 +234,19 @@ int Contar(List<ItemAcervo> itens, Func<ItemAcervo, bool> criterio)
 //    }
 //Console.WriteLine($"Total da biblioteca: {totalGeral} livros");
 
-PosicaoEstante p1 = new PosicaoEstante(1,2);
-PosicaoEstante p2 = p1;
-p2.Estante = 4;
-Console.WriteLine($"{p2.Estante} -  {p2.Estante}"); 
+//PosicaoEstante p1 = new PosicaoEstante(1,2);
+//PosicaoEstante p2 = p1;
+//p2.Estante = 4;
+//Console.WriteLine($"{p2.Estante} -  {p2.Estante}"); 
+
+
+List<string> leitores = new List<string>();
+leitores.Add("Lucas");
+leitores.Add("Cocielo");
+leitores.Add("Rodrigo");
+
+Console.WriteLine(leitores.Count);
+Console.WriteLine(leitores.Contains("Cocielo"));
+leitores.Remove("Rodrigo");
+
+Console.WriteLine(leitores);
