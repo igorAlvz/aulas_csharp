@@ -252,10 +252,10 @@ List<string> leitores = new List<string>();
 
 //Console.WriteLine(leitores);
 
-Dictionary<string, ItemAcervo> acervo = new Dictionary<string, ItemAcervo>();
-acervo.Add("L01", new Livro("Doma Casmurro", "Machado"));
-acervo.Add("L02", new Livro("Iracema", "José de Alencar"));
-acervo.Add("R01", new Revista("Isto É", 11));
+//Dictionary<string, ItemAcervo> acervo = new Dictionary<string, ItemAcervo>();
+//acervo.Add("L01", new Livro("Doma Casmurro", "Machado"));
+//acervo.Add("L02", new Livro("Iracema", "José de Alencar"));
+//acervo.Add("R01", new Revista("Isto É", 11));
 
 
 //Console.WriteLine($"Total de livros no acervo: {acervo.Count}");
@@ -277,3 +277,37 @@ acervo.Add("R01", new Revista("Isto É", 11));
 
 //acervo.Remove("R01");
 //acervo["L01"] = new Livro("Dom Casmurro 2", "Machado de Assis");
+
+
+Acervo acervo = new Acervo();
+
+acervo.Cadastrar("L001", new Livro("Dom Casmurro", "Machado"));
+acervo.Cadastrar("L002", new Livro("Dom Casmurro 2 - a Revolta", "Machado"));
+acervo.Cadastrar("L003", new Livro("Dom Casmurro 3 - Trilogia", "Machado"));
+acervo.Cadastrar("R001", new Revista("IstoÉ", 32));
+
+DateTime hoje = new DateTime(2026,11,19);
+
+acervo.Emprestar("L001", "Rodrigo", hoje);
+acervo.Emprestar("R001", "Ximenes", hoje);
+acervo.Emprestar("Z001", "Rodrigo", hoje);
+
+try
+{
+    acervo.Emprestar("L001", "Lara", hoje);
+}
+catch (ItemIndisponivelException ex)
+{
+    Console.WriteLine($"Não foi possível: {ex.Message} ");
+}
+
+Console.WriteLine($"Itens no Acervo: {acervo.Total}");
+
+List<ItemAcervo> livres = acervo.Disponiveis();
+
+Console.WriteLine($"Disponíveis: {livres.Count}");
+
+foreach (ItemAcervo item in livres) 
+{
+    Console.WriteLine($"- {item.GerarResumo()}");
+}
