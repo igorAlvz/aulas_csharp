@@ -374,4 +374,4 @@ Console.WriteLine(conteudo);
 
 File.AppendAllText("leitores.txt", "Carla\n");
 string[] linhas = File.ReadAllLines("leitores.txt");
-Console.WriteLine(linhas);
+Console.WriteLine(linhas.);
