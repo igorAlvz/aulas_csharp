@@ -1,8 +1,7 @@
-﻿namespace Biblioteca.Modelos
+﻿namespace Biblioteca.Modelo
 {
     public interface IRelatavel
     {
-
         string GerarResumo();
     }
 }

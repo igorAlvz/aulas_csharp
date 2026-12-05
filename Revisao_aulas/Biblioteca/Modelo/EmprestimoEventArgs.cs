@@ -1,4 +1,4 @@
-﻿namespace Biblioteca.Modelos
+﻿namespace Biblioteca.Modelo
 {
     public class EmprestimoEventArgs : EventArgs
     {

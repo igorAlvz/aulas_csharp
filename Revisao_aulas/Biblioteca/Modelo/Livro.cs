@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Biblioteca.Modelos
+﻿namespace Biblioteca.Modelo
 {
-    public class Livro : ItemAcervo 
+    public class Livro : ItemAcervo
     {
         public string Autor { get; set; } = string.Empty;
 
@@ -13,14 +9,14 @@ namespace Biblioteca.Modelos
             Console.WriteLine($"{Titulo} foi escrito por {Autor}");
         }
 
-        public Livro(string titulo, string autor) : base (titulo)
+        public Livro(string titulo, string autor) : base(titulo)
         {
             this.Autor = autor;
         }
 
         public override double CalcularMulta(int diasAtraso)
         {
-            return diasAtraso * 3;
+            return diasAtraso * 3.00;
         }
 
         public override int PrazoEmprestimoDias()
